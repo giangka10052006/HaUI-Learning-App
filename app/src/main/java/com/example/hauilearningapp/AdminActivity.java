@@ -2,6 +2,7 @@ package com.example.hauilearningapp;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -13,6 +14,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class AdminActivity extends AppCompatActivity {
     private TextView btnLogout;
+    private View cardQuanLyBaiHoc;
+    private View cardQuanLyChuDe;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -35,9 +38,25 @@ public class AdminActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
+
+        // Chuyển đến màn hình quản lý bài học
+        cardQuanLyBaiHoc.setOnClickListener(v -> {
+            Intent intent = new Intent(AdminActivity.this, QuanLyBaiHocActivity.class);
+            startActivity(intent);
+        });
+
+        cardQuanLyChuDe.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    AdminActivity.this,
+                    QuanLyChuDeActivity.class
+            );
+            startActivity(intent);
+        });
     }
 
     private void getWidget() {
         btnLogout = findViewById(R.id.btnLogout);
+        cardQuanLyBaiHoc = findViewById(R.id.cardManageLessons);
+        cardQuanLyChuDe = findViewById(R.id.cardManageTopics);
     }
 }

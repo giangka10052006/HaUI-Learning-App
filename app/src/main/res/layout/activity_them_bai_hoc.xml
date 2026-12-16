@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/main"
+    android:orientation="vertical"
+    android:background="#F5F7FA"
+    android:padding="16dp">
+
+    <!-- Tiêu đề -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="match_parent"
+            android:text="‹"
+            android:textSize="36sp"
+            android:textColor="#1565C0"
+            android:gravity="center" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Thêm bài học mới"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#202124" />
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="12dp">
+
+            <!-- Tên bài học -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tên bài học"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="#333333" />
+
+            <EditText
+                android:id="@+id/edtTenBaiHoc"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:padding="12dp"
+                android:background="@drawable/bg_search"
+                android:hint="Nhập tên bài học"
+                android:singleLine="true" />
+
+            <!-- Chủ đề -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Chủ đề"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="#333333" />
+
+            <Spinner
+                android:id="@+id/spnChuDe"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_search"
+                android:padding="8dp" />
+
+            <!-- Mô tả -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mô tả"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="#333333" />
+
+            <EditText
+                android:id="@+id/edtMoTa"
+                android:layout_width="match_parent"
+                android:layout_height="90dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:padding="12dp"
+                android:background="@drawable/bg_search"
+                android:hint="Nhập mô tả bài học"
+                android:gravity="top"
+                android:inputType="textMultiLine" />
+
+            <!-- Nội dung -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nội dung bài học"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="#333333" />
+
+            <EditText
+                android:id="@+id/edtNoiDung"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:padding="12dp"
+                android:background="@drawable/bg_search"
+                android:hint="Nhập nội dung chi tiết bài học"
+                android:gravity="top"
+                android:inputType="textMultiLine" />
+
+            <!-- Thứ tự -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Thứ tự bài học"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="#333333" />
+
+            <EditText
+                android:id="@+id/edtThuTu"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="20dp"
+                android:padding="12dp"
+                android:background="@drawable/bg_search"
+                android:hint="Ví dụ: 1"
+                android:inputType="number" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Nút lưu -->
+    <Button
+        android:id="@+id/btnLuuBaiHoc"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Lưu bài học"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#1565C0" />
+
+</LinearLayout>

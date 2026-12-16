@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginBottom="12dp"
+    android:padding="14dp"
+    android:background="@drawable/bg_item_bai_hoc">
+
+    <!-- DONG CHU DE VA NGAY TAO -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/tvThuTuChuDe"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Chủ đề: Java cơ bản • Bài 1"
+            android:textColor="#1565C0"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvNgayTao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="15/12/2026"
+            android:textColor="#94A3B8"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
+    <!-- TEN BAI HOC -->
+    <TextView
+        android:id="@+id/tvTenBaiHoc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Giới thiệu lập trình Java"
+        android:textColor="#1E293B"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:maxLines="2"
+        android:ellipsize="end" />
+
+    <!-- MO TA BAI HOC -->
+    <TextView
+        android:id="@+id/tvMoTaBaiHoc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="Làm quen với ngôn ngữ lập trình Java và các kiến thức cơ bản."
+        android:textColor="#64748B"
+        android:textSize="13sp"
+        android:maxLines="2"
+        android:ellipsize="end" />
+
+    <!-- CAC NUT CHUC NANG -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:layout_marginTop="12dp">
+
+        <Button
+            android:id="@+id/btnSuaBaiHoc"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:text="Sửa"
+            android:textAllCaps="false"
+            android:textSize="13sp"
+            android:backgroundTint="#FFF3E0"
+            android:textColor="#EF6C00"
+            android:paddingHorizontal="16dp" />
+
+        <Button
+            android:id="@+id/btnXoaBaiHoc"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:layout_marginStart="8dp"
+            android:text="Xóa"
+            android:textAllCaps="false"
+            android:textSize="13sp"
+            android:backgroundTint="#FFEBEE"
+            android:textColor="#C62828"
+            android:paddingHorizontal="16dp" />
+
+    </LinearLayout>
+
+</LinearLayout>
