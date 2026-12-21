@@ -1,12 +1,14 @@
 package com.example.hauilearningapp;
 
 import android.content.Intent;
+import android.database.Cursor;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.hauilearningapp.database.DatabaseHelper;
+
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -14,8 +16,12 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class AdminActivity extends AppCompatActivity {
     private TextView btnLogout;
-    private View cardQuanLyBaiHoc;
-    private View cardQuanLyChuDe;
+    private TextView tvAdminWelcome;
+    private TextView tvTotalStudents;
+    private TextView tvTotalLessons;
+    private TextView tvTotalQuestions;
+    private TextView tvTotalDocuments;
+    private DatabaseHelper databaseHelper;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -28,6 +34,34 @@ public class AdminActivity extends AppCompatActivity {
         });
 
         getWidget();
+        databaseHelper = new DatabaseHelper(this);
+        tvAdminWelcome.setText("Xin chào, " + getIntent().getStringExtra("hoTen") + " 👋");
+        loadAdminOverview();
+
+        findViewById(R.id.cardManageUsers).setOnClickListener(v ->
+                startActivity(new Intent(this, AdminUsersActivity.class))
+        );
+
+        findViewById(R.id.cardManageStatistics).setOnClickListener(v ->
+                startActivity(new Intent(this, AdminStatisticsActivity.class))
+        );
+
+        findViewById(R.id.cardManageLessons).setOnClickListener(v -> {
+            Intent intent = new Intent(this, QuanLyBaiHocActivity.class);
+            intent.putExtra("maNguoiDung", getIntent().getIntExtra("maNguoiDung", -1));
+            intent.putExtra("vaiTro", "ADMIN");
+            startActivity(intent);
+        });
+        findViewById(R.id.cardManageQuestions).setOnClickListener(v -> startActivity(new Intent(this, AdminQuizActivity.class)));
+        findViewById(R.id.cardManageDocuments).setOnClickListener(v -> {
+            Intent moTaiLieu = new Intent(this, QuanLyTaiLieuActivity.class);
+            moTaiLieu.putExtra("vaiTro", "ADMIN");
+            startActivity(moTaiLieu);
+        });
+
+        findViewById(R.id.cardManageTopics).setOnClickListener(v ->
+                startActivity(new Intent(this, QuanLyChuDeActivity.class))
+        );
         btnLogout.setOnClickListener(v -> {
             Intent intent = new Intent(AdminActivity.this, LoginActivity.class);
 
@@ -38,25 +72,29 @@ public class AdminActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
+    }
 
-        // Chuyển đến màn hình quản lý bài học
-        cardQuanLyBaiHoc.setOnClickListener(v -> {
-            Intent intent = new Intent(AdminActivity.this, QuanLyBaiHocActivity.class);
-            startActivity(intent);
-        });
+    private void loadAdminOverview() {
+        setCount(tvTotalStudents, "SELECT COUNT(*) FROM NGUOIDUNG WHERE vaiTro='SINHVIEN'");
+        setCount(tvTotalLessons, "SELECT COUNT(*) FROM BAIHOC");
+        setCount(tvTotalQuestions, "SELECT COUNT(*) FROM CAUHOI");
+        setCount(tvTotalDocuments, "SELECT COUNT(*) FROM BAIHOC");
+    }
 
-        cardQuanLyChuDe.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    AdminActivity.this,
-                    QuanLyChuDeActivity.class
-            );
-            startActivity(intent);
-        });
+    private void setCount(TextView target, String sql) {
+        try (Cursor cursor = databaseHelper.getReadableDatabase().rawQuery(sql, null)) {
+            if (cursor.moveToFirst()) {
+                target.setText(String.valueOf(cursor.getInt(0)));
+            }
+        }
     }
 
     private void getWidget() {
         btnLogout = findViewById(R.id.btnLogout);
-        cardQuanLyBaiHoc = findViewById(R.id.cardManageLessons);
-        cardQuanLyChuDe = findViewById(R.id.cardManageTopics);
+        tvAdminWelcome = findViewById(R.id.tvAdminWelcome);
+        tvTotalStudents = findViewById(R.id.tvTotalStudents);
+        tvTotalLessons = findViewById(R.id.tvTotalLessons);
+        tvTotalQuestions = findViewById(R.id.tvTotalQuestions);
+        tvTotalDocuments = findViewById(R.id.tvTotalDocuments);
     }
 }

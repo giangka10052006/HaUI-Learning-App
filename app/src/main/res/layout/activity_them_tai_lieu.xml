@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#FFFFFF">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/btnBackTaiLieuForm" android:layout_width="48dp" android:layout_height="48dp" android:clickable="true" android:focusable="true" android:gravity="center" android:text="‹" android:textColor="#111827" android:textSize="30sp" />
+            <TextView android:id="@+id/tvTieuDeForm" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Thêm tài liệu" android:textSize="22sp" android:textStyle="bold" android:textColor="#111827" android:paddingStart="8dp" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tên tài liệu" android:textStyle="bold" android:textSize="16sp" android:textColor="#111827" android:layout_marginTop="20dp" />
+        <EditText android:id="@+id/edtTenTaiLieu" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input_outline" android:hint="Nhập tên tài liệu" android:paddingStart="14dp" android:paddingEnd="14dp" android:singleLine="true" android:textColor="#111827" android:textColorHint="#777777" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mô tả" android:textStyle="bold" android:textSize="16sp" android:textColor="#111827" android:layout_marginTop="20dp" />
+        <EditText android:id="@+id/edtMoTaTaiLieu" android:layout_width="match_parent" android:layout_height="150dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input_outline" android:gravity="top" android:hint="Nhập mô tả tài liệu..." android:inputType="textMultiLine|textCapSentences" android:padding="14dp" android:textColor="#111827" android:textColorHint="#777777" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tệp tài liệu" android:textStyle="bold" android:textSize="16sp" android:textColor="#111827" android:layout_marginTop="20dp" />
+        <Button android:id="@+id/btnChonTep" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input_outline" android:text="▱  Chọn tệp PDF" android:textAllCaps="false" android:textColor="#111827" />
+        <TextView android:id="@+id/tvDuongDanTaiLieu" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="Chưa chọn tệp" android:textColor="#666666" android:padding="10dp" />
+        <Button android:id="@+id/btnLuuTaiLieu" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="20dp" android:backgroundTint="#303030" android:text="Lưu tài liệu" android:textAllCaps="false" android:textColor="#FFFFFF" />
+        <Button android:id="@+id/btnHuyTaiLieu" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="10dp" android:backgroundTint="#FFFFFF" android:text="Hủy" android:textAllCaps="false" android:textColor="#111827" />
+    </LinearLayout>
+</ScrollView>
